@@ -17,7 +17,6 @@ import javax.net.ssl.SSLServerSocket;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.TrustManagerFactory;
 
-/** Creates TLS 1.3 connections for the lab's VPN wire protocol. */
 public final class TlsEndpoints {
     private static final String APPLICATION_PROTOCOL = "java-vpn/1";
     private static final int TIMEOUT_MS = 5_000;
@@ -44,7 +43,6 @@ public final class TlsEndpoints {
         return context;
     }
 
-    /** Creates an identity and an explicit trust policy for either end of mutual TLS. */
     public static SSLContext mutualContext(Path keyStore, char[] keyPassword,
             Path trustStore, char[] trustPassword) throws IOException, GeneralSecurityException {
         KeyManagerFactory keys = KeyManagerFactory.getInstance(
@@ -81,7 +79,6 @@ public final class TlsEndpoints {
         return listen(context, bind, false);
     }
 
-    /** When required, the context must trust the permitted client certificates. */
     public static Listener listen(SSLContext context, InetSocketAddress bind,
             boolean requireClientCertificate) throws IOException {
         SSLServerSocket server = (SSLServerSocket) context.getServerSocketFactory().createServerSocket();
@@ -138,7 +135,6 @@ public final class TlsEndpoints {
         parameters.setProtocols(new String[]{"TLSv1.3"});
         parameters.setApplicationProtocols(new String[]{APPLICATION_PROTOCOL});
         if (client) {
-            // This algorithm checks the DNS name or IP passed to connect against the certificate.
             parameters.setEndpointIdentificationAlgorithm("HTTPS");
         }
         socket.setSSLParameters(parameters);

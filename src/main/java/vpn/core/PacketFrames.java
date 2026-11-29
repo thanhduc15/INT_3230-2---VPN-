@@ -17,7 +17,6 @@ final class PacketFrames {
             return null;
         }
 
-        // A missing second length byte or an incomplete payload is a truncated frame.
         int length = (high << 8) | input.readUnsignedByte();
         checkLength(length);
         byte[] packet = new byte[length];
