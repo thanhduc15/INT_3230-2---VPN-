@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# A self-contained Ubuntu lab. Only the temporary namespaces get VPN routes.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 if [[ $(uname -s) != Linux || $EUID != 0 ]]; then
@@ -69,7 +68,6 @@ wait_log() {
   return 1
 }
 wait_log "$!" "$run/server.log" '^READY'
-# Capture the encrypted transport and the corresponding inner packets for Wireshark.
 if [[ ${VPN_CAPTURE:-0} == 1 ]]; then
   ip netns exec "$server" tcpdump -U -n -i wire0 -w "$run/outer-tls.pcap" 'tcp port 8443' >"$run/capture-outer.log" 2>&1 &
   pids+=("$!")
@@ -90,6 +88,6 @@ fetch_page() { ip netns exec "$client" curl --noproxy '*' -fsS --max-time 4 "$ur
 echo 'PASS: internal HTTP over the tunnel'
 kill "$client_pid"
 wait "$client_pid" || true
-kill -0 "${pids[0]}"  # The HTTP service is still running on the other side.
+kill -0 "${pids[0]}"
 if fetch_page >/dev/null 2>&1; then echo 'HTTP still reachable after disconnect' >&2; exit 1; fi
 echo 'PASS: internal HTTP unreachable after VPN disconnect'
