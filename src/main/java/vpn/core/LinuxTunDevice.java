@@ -5,7 +5,6 @@ import java.io.DataOutputStream;
 import java.io.EOFException;
 import java.io.IOException;
 
-/** Packet device backed by the Linux helper shipped in scripts/tun-io.py. */
 public final class LinuxTunDevice implements PacketDevice {
     private final Process helper;
     private final DataInputStream input;

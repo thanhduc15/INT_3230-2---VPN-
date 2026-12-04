@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Create fresh test identities for this lab run.
 set -euo pipefail
 umask 077
 if [[ $# -lt 1 || $# -gt 2 || -z ${VPN_STORE_PASSWORD:-} ]]; then
@@ -9,7 +8,7 @@ fi
 dest=$1
 server_ip=${2:-127.0.0.1}
 if ! [[ $server_ip =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then exit 2; fi
-mkdir -- "$dest"  # Refuse to overwrite an existing identity.
+mkdir -- "$dest"
 for role in server client; do
   extensions=(-ext EKU=clientAuth)
   if [[ $role == server ]]; then

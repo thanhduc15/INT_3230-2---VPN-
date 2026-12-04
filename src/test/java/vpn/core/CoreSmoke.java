@@ -55,13 +55,11 @@ public final class CoreSmoke {
     private static void checkRejection(ExecutorService tasks, TlsEndpoints.Listener listener,
             SSLContext client, String host, String reason) throws Exception {
         Future<?> accept = tasks.submit(() -> {
-            // In TLS 1.3 the server can finish locally just before the client rejects it.
             try (TlsTunnel tunnel = listener.accept()) {
                 if (tunnel.receive() != null) {
                     throw new AssertionError("Unexpected packet during negative test");
                 }
             } catch (IOException expected) {
-                // The client rejected the connection and sent no packets.
             }
             return null;
         });
@@ -95,7 +93,6 @@ public final class CoreSmoke {
             client.setSoTimeout(5_000);
             client.startHandshake();
         } catch (SSLException expected) {
-            // The server can reject ALPN before the client completes TLS locally.
         }
         accept.get(10, TimeUnit.SECONDS);
         System.out.println("PASS: rejected client without VPN ALPN");
@@ -107,7 +104,6 @@ public final class CoreSmoke {
             try (TlsTunnel ignored = listener.accept()) {
                 throw new AssertionError("Server accepted unsupported VPN ALPN");
             } catch (SSLHandshakeException expected) {
-                // No common application protocol must fail during the handshake.
             }
             return null;
         });
@@ -123,7 +119,6 @@ public final class CoreSmoke {
                 client.startHandshake();
                 throw new AssertionError("Client negotiated an unsupported VPN protocol");
             } catch (SSLHandshakeException expected) {
-                // Both endpoints must reject the protocol mismatch.
             }
         }
         accept.get(10, TimeUnit.SECONDS);

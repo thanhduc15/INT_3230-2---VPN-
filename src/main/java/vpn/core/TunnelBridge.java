@@ -6,7 +6,6 @@ import java.util.concurrent.ExecutorCompletionService;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Pumps packets in both directions and owns the device and tunnel for the session. */
 public final class TunnelBridge {
     private TunnelBridge() {}
 
@@ -29,7 +28,6 @@ public final class TunnelBridge {
                 }
                 return null;
             });
-            // Ending either direction ends this point-to-point VPN session.
             try {
                 pumps.take().get();
             } catch (ExecutionException failure) {

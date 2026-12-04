@@ -12,7 +12,6 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLHandshakeException;
 
-/** Exercises client authentication over real TLS 1.3 loopback connections. */
 public final class MutualTlsTest {
     private static final char[] PASSWORD = "demo-only".toCharArray();
 
@@ -45,7 +44,6 @@ public final class MutualTlsTest {
                 return expected.getMessage();
             }
         });
-        // TLS 1.3 may let the client finish locally before the server rejects its identity.
         try (TlsTunnel client = TlsEndpoints.connect(context, "127.0.0.1", listener.port())) {
             client.setReadTimeout(5_000);
             client.send(packet());
@@ -53,7 +51,6 @@ public final class MutualTlsTest {
                 throw new AssertionError("Received a packet from a rejected session");
             }
         } catch (SSLException | SocketException expected) {
-            // Require the server-side handshake failure as well.
         }
         String message = rejection.get(10, TimeUnit.SECONDS);
         if (reason.equals("untrusted client certificate") &&

@@ -11,7 +11,6 @@ if (!(Test-Path -LiteralPath $BashPath -PathType Leaf)) {
 
 if ([string]::IsNullOrWhiteSpace($JdkHome)) {
     $java = Get-Command java.exe -ErrorAction Stop
-    # Java prints settings on stderr, which Windows PowerShell treats as error records.
     $savedPreference = $ErrorActionPreference
     try {
         $ErrorActionPreference = 'Continue'

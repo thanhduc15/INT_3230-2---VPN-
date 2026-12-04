@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Attach to a lab TUN. Stdout is binary: a ready byte followed by packet frames."""
 import fcntl
 import os
 import re
@@ -7,7 +6,7 @@ import struct
 import sys
 import threading
 
-TUNSETIFF = 0x400454CA  # Linux x86_64 / arm64
+TUNSETIFF = 0x400454CA
 IFF_TUN = 0x0001
 IFF_NO_PI = 0x1000
 MTU = 1400
@@ -20,14 +19,14 @@ def to_java(fd):
             if not packet:
                 raise EOFError("TUN closed")
             if packet[0] >> 4 != 4:
-                continue  # This tunnel carries IPv4 only.
+                continue
             if len(packet) > MTU:
                 raise ValueError("Set TUN MTU to 1400")
             sys.stdout.buffer.write(struct.pack("!H", len(packet)) + packet)
             sys.stdout.buffer.flush()
     except Exception as exc:
         print(f"TUN read failed: {exc}", file=sys.stderr, flush=True)
-        os._exit(1)  # Unblock the peer even if the main thread is waiting on stdin.
+        os._exit(1)
 
 
 def main(name):

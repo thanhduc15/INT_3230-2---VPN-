@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.net.SocketException;
 import javax.net.ssl.SSLSocket;
 
-/** An authenticated transport for IPv4 packets. Supports one reader and one writer. */
 public final class TlsTunnel implements Closeable {
     public static final int MTU = PacketFrames.MAX_PACKET_SIZE;
 
@@ -31,10 +30,6 @@ public final class TlsTunnel implements Closeable {
         return socket.getSession().getCipherSuite();
     }
 
-    /**
-     * Sets the timeout for socket reads in milliseconds. Zero allows unlimited waiting.
-     * After a receive timeout, close the session because a frame may be partly consumed.
-     */
     public void setReadTimeout(int milliseconds) throws SocketException {
         socket.setSoTimeout(milliseconds);
     }
@@ -43,7 +38,6 @@ public final class TlsTunnel implements Closeable {
         PacketFrames.write(output, packet);
     }
 
-    /** Returns null on EOF at a frame boundary. Close the session on any I/O error. */
     public byte[] receive() throws IOException {
         return PacketFrames.read(input);
     }

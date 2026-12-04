@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.net.ProtocolException;
 import java.util.Arrays;
 
-/** Checks packet boundaries even when a stream supplies one byte per read. */
 public final class PacketFramesTest {
     public static void main(String[] args) throws Exception {
         byte[] minimum = packet(20);

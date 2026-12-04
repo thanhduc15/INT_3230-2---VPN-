@@ -9,7 +9,6 @@ import vpn.core.TlsEndpoints;
 import vpn.core.TlsTunnel;
 import vpn.core.TunnelBridge;
 
-/** Run from the repository root on a Linux lab machine with a prepared TUN. */
 public final class TunVpn {
     public static void main(String[] args) throws Exception {
         if (args.length != 6 || !(args[0].equals("server") || args[0].equals("client"))) {

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Run the actual demo CLI twice: once with a client identity and once without it.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 umask 077
@@ -39,7 +38,6 @@ run_case() {
   if [[ -z $port ]]; then cat "$server_log" >&2; return 1; fi
   printf 'Wireshark (%s): ip.addr == 127.0.0.1 && tcp.port == %s\n' "$mode" "$port"
   "${demo[@]}" client 127.0.0.1 "$port" "$certs/trust-server.p12" "${identity[@]}" >"$client_log" 2>&1 || client_status=$?
-  # A client that exits before connecting leaves the one-shot listener waiting.
   for ((i=0; i<100; i++)); do
     kill -0 "$server_pid" 2>/dev/null || break
     sleep 0.1

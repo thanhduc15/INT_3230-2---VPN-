@@ -8,7 +8,6 @@ import java.util.Arrays;
 import vpn.core.TlsEndpoints;
 import vpn.core.TlsTunnel;
 
-/** A one-session packet echo demo for the TLS core, using generated IPv4 packets. */
 public final class TunnelDemo {
     private TunnelDemo() {}
 
@@ -100,7 +99,7 @@ public final class TunnelDemo {
         packet[3] = (byte) packet.length;
         packet[5] = (byte) sequence;
         packet[8] = 64;
-        packet[9] = (byte) 253; // Experimental protocol for this generated test packet.
+        packet[9] = (byte) 253;
         packet[12] = 10;
         packet[13] = 8;
         packet[15] = 2;
